@@ -1,6 +1,6 @@
 [package]
 name = "clawser-browser"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT"
 description = "Async headless/headful browser automation with built-in device profile rotation via Chrome CDP"
@@ -16,3 +16,4 @@ tokio = { version = "1", features = ["full"] }
 tokio-tungstenite = "0.26"
 futures-util = "0.3"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
