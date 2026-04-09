@@ -192,9 +192,15 @@ pub(crate) async fn spawn_chrome(
         cmd.arg("--headless=new");
     }
 
-    // Stable user-data-dir per profile = cookies persist across sessions.
+    // Stable user-data-dir per profile = cookies/localStorage persist across sessions.
+    // Stored at <crate_root>/.clawser/profiles/ — next to Cargo.toml of the consuming project.
+    // CARGO_MANIFEST_DIR is set by cargo at runtime for examples/tests,
+    // falls back to current_dir for release binaries.
+    let project_root = env::var("CARGO_MANIFEST_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|_| env::current_dir().unwrap_or_else(|_| PathBuf::from(".")));
     let user_data = match profile_id {
-        Some(id) => env::temp_dir().join(format!("clawser-profile-{}", id)),
+        Some(id) => project_root.join(".clawser").join("profiles").join(id),
         None => env::temp_dir().join(format!("clawser-{}", cdp_port)),
     };
     cmd.arg(format!("--user-data-dir={}", user_data.display()));

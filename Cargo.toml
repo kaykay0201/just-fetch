@@ -1,6 +1,6 @@
 [package]
 name = "clawser-browser"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 license = "MIT"
 description = "Async headless/headful browser automation with built-in device profile rotation via Chrome CDP"

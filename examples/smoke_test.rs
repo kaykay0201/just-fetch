@@ -2,10 +2,10 @@
 //!
 //! Run: CLAWSER_CHROME_PATH=out/Default/chrome.exe cargo run --manifest-path clawser-browser/Cargo.toml --example smoke_test
 
-use clawser_browser::Browser;
+use just_fetch::Browser;
 use std::time::Instant;
 
-async fn test_antidetect(page: &clawser_browser::Page<'_>, label: &str) {
+async fn test_antidetect(page: &just_fetch::Page<'_>, label: &str) {
     println!("\n  --- {} antidetect checks ---", label);
     let checks: &[(&str, &str)] = &[
         ("UA", "navigator.userAgent"),
@@ -37,7 +37,7 @@ async fn main() {
         "out/Default/test_profile.json".to_string()
     });
 
-    println!("=== clawser-browser smoke test (async) ===\n");
+    println!("=== just-fetch smoke test (async) ===\n");
 
     // HEADLESS
     println!("[1] Creating HEADLESS browser...");

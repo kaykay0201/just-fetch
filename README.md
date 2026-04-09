@@ -1,4 +1,4 @@
-# clawser-browser
+# just-fetch
 
 Async browser automation crate powered by Chrome CDP with built-in device profile rotation. Native tokio support.
 
@@ -16,7 +16,7 @@ Async browser automation crate powered by Chrome CDP with built-in device profil
 ## Quick Start
 
 ```rust
-use clawser_browser::Browser;
+use just_fetch::Browser;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

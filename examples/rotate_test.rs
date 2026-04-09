@@ -2,7 +2,7 @@
 //!
 //! Run: CLAWSER_CHROME_PATH=out/Default/chrome.exe cargo run --manifest-path clawser-browser/Cargo.toml --example rotate_test
 
-use clawser_browser::Browser;
+use just_fetch::Browser;
 
 #[tokio::main]
 async fn main() {
